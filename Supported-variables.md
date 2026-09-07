@@ -1,8 +1,9 @@
 # Supported variables
 
 Bosun manages 11 compiler and toolchain variables commonly configured through
-Portage's `make.conf` or per-package environment files. It renders only fields
-that resolve to a value; an unset field does not produce an empty assignment.
+Portage's `make.conf` or per-package environment files. It omits fields that are
+never configured, and emits an empty named-atom assignment when an atom removes
+a value supplied by the catch-all configuration.
 
 ## Variable reference
 
@@ -112,7 +113,7 @@ layers:
       linker: mold
     compiler_options:
       ldflags:
-        add: [-Wl,--as-needed]
+        add: ["-Wl,--as-needed"]
 ```
 
 This renders `LDFLAGS="-Wl,--as-needed -fuse-ld=mold"`.
