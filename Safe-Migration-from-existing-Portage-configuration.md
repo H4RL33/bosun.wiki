@@ -37,12 +37,31 @@ Keep the archive until you have completed several normal upgrades with Bosun. Do
 
 Install Bosun, then create `/etc/bosun/layers.yaml` and `/etc/bosun/atoms.yaml`. Translate only settings you already use; migration is a poor time to introduce a new compiler, linker, optimization level, or LTO policy.
 
+Bosun's installed conservative baseline is GCC with `-O2 -march=native -pipe`:
+
+```yaml
+layers:
+  gcc-defaults:
+    toolchain:
+      cc: gcc
+      cxx: g++
+      cpp: cpp
+      ar: gcc-ar
+      nm: gcc-nm
+      ranlib: gcc-ranlib
+    compiler_options:
+      optlevel: o2
+      common_flags:
+        add: [-march=native, -pipe]
+```
+
 Begin without a `"*/*"` catch-all. This limits Bosun to the atoms explicitly listed in `atoms.yaml`:
 
 ```yaml
 atoms:
   app-misc/hello:
-    layers: current-defaults
+    layers:
+      add: [gcc-defaults]
 ```
 
 Choose an installed, non-critical package for the first atom. Once the generated settings have been verified, add packages in small groups. Add a `"*/*"` catch-all only after you are comfortable applying a baseline to every package.
@@ -98,6 +117,29 @@ For each change to `layers.yaml` or `atoms.yaml`:
 4. Verify affected packages with `emerge --info` and a pretend operation before rebuilding.
 
 Removing an atom from `atoms.yaml` removes it from `90-bosun.conf` on the next dispatch, so Portage stops referencing that generated file. Bosun currently does not delete the old file under `/etc/portage/env/bosun/`; remove known-stale files manually only after confirming they are absent from `90-bosun.conf`.
+
+### Exempting one atom from a catch-all layer
+
+After adopting a catch-all, a package can remove a failing baseline root before
+Bosun expands inheritance. For example, this keeps `gcc-defaults` for the
+catch-all but removes it for `app-misc/hello`:
+
+```yaml
+atoms:
+  "*/*":
+    layers:
+      add: [gcc-defaults]
+
+  app-misc/hello:
+    layers:
+      remove: [gcc-defaults]
+```
+
+Add a replacement root in the same mapping when the package needs one. Bosun
+always performs `remove` before `add`; it matches names exactly and
+deduplicates the result. Removing a root does not block it from returning
+through a replacement root's `inherits` chain, so review that chain before
+rebuilding the atom.
 
 ## 6. Disable or remove Bosun safely
 
