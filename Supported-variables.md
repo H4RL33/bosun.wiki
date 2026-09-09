@@ -1,6 +1,6 @@
 # Supported variables
 
-Bosun manages 11 compiler and toolchain variables commonly configured through
+Bosun manages compiler and toolchain variables commonly configured through
 Portage's `make.conf` or per-package environment files. It omits fields that are
 never configured, and emits an empty named-atom assignment when an atom removes
 a value supplied by the catch-all configuration.
@@ -20,6 +20,8 @@ a value supplied by the catch-all configuration.
 | `FFLAGS` | `optlevel` and `common_flags` | Fortran compiler flags |
 | `FCFLAGS` | `optlevel` and `common_flags` | Modern Fortran compiler flags |
 | `LDFLAGS` | `ldflags` and `toolchain.linker` | Linker flags |
+
+Bosun can also manage the Go `CGO_` equivalents and `RUSTFLAGS` too.
 
 `optlevel` accepts strings such as `o2`, `O2`, `-O2`, or `2` and renders them
 as `-O2`.
@@ -135,9 +137,8 @@ Portage configuration:
 - `CMAKE_MAKEFILE_GENERATOR`
 - `EMERGE_DEFAULT_OPTS`
 - `GENTOO_MIRRORS`
-- `RUSTFLAGS`
 
 This list gives common examples rather than every variable Portage supports.
-If a variable is absent from the 11-variable reference table, Bosun does not
-currently render it. For layer inheritance, catch-all configuration, and atom
+If a variable is absent from this page, Bosun does not currently render it. 
+For layer inheritance, catch-all configuration, and atom
 selection, see the [configuration reference](https://github.com/H4RL33/bosun/blob/master/USAGE.md).
