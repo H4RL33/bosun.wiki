@@ -4,8 +4,8 @@ This guide introduces Bosun without deleting or rewriting your existing Portage 
 
 Bosun writes only these Portage paths:
 
-- `/etc/portage/env/bosun/` — generated environment files.
-- `/etc/portage/package.env/90-bosun.conf` — mappings from package atoms to those files.
+- `/etc/portage/env/bosun/` - generated environment files.
+- `/etc/portage/package.env/90-bosun.conf` - mappings from package atoms to those files.
 
 Your source configuration lives in `/etc/bosun/layers.yaml` and `/etc/bosun/atoms.yaml`. Bosun does not edit `make.conf`, existing files under `package.env`, or environment files outside its own directory.
 
@@ -35,7 +35,7 @@ Keep the archive until you have completed several normal upgrades with Bosun. Do
 
 ## 2. Start with one low-risk package
 
-Install Bosun, then create `/etc/bosun/layers.yaml` and `/etc/bosun/atoms.yaml`. Translate only settings you already use; migration is a poor time to introduce a new compiler, linker, optimization level, or LTO policy.
+Install Bosun, then edit `/etc/bosun/layers.yaml` and `/etc/bosun/atoms.yaml`. Translate only settings you already use; migration is a poor time to introduce a new compiler, linker, optimization level, or LTO policy.
 
 Bosun's installed conservative baseline is GCC with `-O2 -march=native -pipe`:
 
